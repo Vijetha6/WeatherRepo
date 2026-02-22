@@ -1,0 +1,23 @@
+[
+    {
+        "scenario": "Basic Weather Check",
+        "inputs": {
+            "city": "London",
+            "expected_output_range": [
+                5.0,
+                35.0
+            ]
+        },
+        "expected_result": "PASS",
+        "note": "Output should be in Celsius"
+    },
+    {
+        "scenario": "Extreme Winter",
+        "inputs": {
+            "city": "Moscow",
+            "simulation_temp_k": 250.0
+        },
+        "expected_result": "PASS",
+        "note": "Should recommend winter gear if < 5C"
+    }
+]

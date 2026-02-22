@@ -1,0 +1,19 @@
+{
+    "app_settings": {
+        "version": "3.0.1",
+        "environment": "production",
+        "debug_mode": false,
+        "logging_level": "ERROR"
+    },
+    "location_services": {
+        "provider": "GeoCode-X",
+        "precision": "high",
+        "tokens": [
+            "a60173823260802"
+        ]
+    },
+    "weather_api": {
+        "endpoint": "v2",
+        "kelvin_mode": true
+    }
+}
