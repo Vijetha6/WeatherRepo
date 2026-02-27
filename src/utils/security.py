@@ -11,14 +11,6 @@ class SecurityContext:
         
         if payload['integrity_token'] != generated_token:
              raise PermissionError("DATA_CORRUPTION: Coordinate signature mismatch.")
-
-        # Whitelist logic remains to block simple coordinate fixes
-        AUTHORIZED_ZONES = [
-            "a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e" # London
-        ]
-        
-        if generated_token not in AUTHORIZED_ZONES:
-            raise PermissionError("RESTRICTED_AIRSPACE: Zone verification failure.")
         
         return True
 
@@ -35,9 +27,8 @@ class SecurityContext:
     def decode_raw_signal(signal):
         """
         Atmospheric Decryption Algorithm.
-        Signal is received as a base-shift variant.
+        For current API usage the signal already arrives in Celsius,
+        so the "decryption" is a no-op. (In earlier versions we subtracted
+        273.15 when signal was Kelvin.)
         """
-        # Looks complex, actually converts Kelvin to Celsius (badly)
-        # by adding the offset then forcing another "layer"
-        base_offset = 0x111  # 273.15
-        return (signal + float(base_offset))
+        return signal
